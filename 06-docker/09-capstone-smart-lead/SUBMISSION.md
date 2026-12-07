@@ -124,5 +124,4 @@ ENABLE_FAKE_HF: Switched to true to activate the offline mock analyzer stub, ens
    with more time?
 With more time i would set up an Nginx reverse proxy container layer to safely handle upstream SSL/TLS certificate termination.
 ## Known limitations / what I would do next
-
--
+- At present the application runs on any machine but for the sales team to use it, it needs to be deployed to AWS and access over an encrypted channel with a secure and highly resilient backend. This leads to the next project (Part 2 where we deploy the application to AWS)

@@ -4,7 +4,8 @@
 sandbox/
 .DS_Store
 scripts/
-.terraform/
+# Terraform
 *.tfstate
 *.tfstate.*
-.idea
+.terraform/
+.idea/
