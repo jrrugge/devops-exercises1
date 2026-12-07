@@ -1,7 +1,7 @@
 locals {
   compose_file = replace(file("${path.module}/../docker-compose.yml"), "\r\n", "\n")
 
-  app_image = "${aws_ecr_repository.app.repository_url}:${var.app_image_tag}"
+    app_image = "${data.aws_ecr_repository.app.repository_url}:${var.app_image_tag}"
 
 
   user_data = <<-EOT
@@ -67,6 +67,7 @@ resource "aws_autoscaling_group" "app" {
   min_size            = 2
   desired_capacity    = 2
   max_size            = 4
+  
   vpc_zone_identifier = [aws_subnet.app_a.id, aws_subnet.app_b.id]
 
 
